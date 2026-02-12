@@ -9,12 +9,15 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+// Routes
+app.use('/api/auth', require('./routes/auth'));
+
 // Test route
 app.get('/', (req, res) => {
   res.json({ message: 'TripTally Backend API is running!' });
 });
 
-// Connect to MongoDB - REMOVED deprecated options
+// Connect to MongoDB
 mongoose.connect(process.env.MONGODB_URI)
 .then(() => console.log('✅ Connected to MongoDB Atlas'))
 .catch((err) => {
